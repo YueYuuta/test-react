@@ -1,0 +1,13 @@
+.c-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25rem;
+  color: #2c2c30; // slate-900 aprox
+
+  &__required {
+    color: #dc2626;
+  } // rojo para el asterisco
+}

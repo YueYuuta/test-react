@@ -1,0 +1,120 @@
+/* Bloque: c-btn (BEM) */
+.c-btn {
+  --btn-bg: #fff;
+  --btn-fg: #0f172a;
+  --btn-border: transparent;
+  --btn-bg-hover: var(--btn-bg);
+  --btn-border-hover: var(--btn-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 700;
+  border-radius: 12px;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  outline: none;
+
+  &.is-fullwidth {
+    width: 100%;
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  &__spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Estado loading */
+  &.is-loading {
+    cursor: not-allowed;
+
+    .c-btn__spinner {
+      animation: c-btn-spin 1s linear infinite;
+    }
+  }
+
+  /* tamaños */
+  &--sm {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  &--md {
+    padding: 12px 22px;
+    font-size: 15px;
+  }
+  &--lg {
+    padding: 14px 26px;
+    font-size: 16px;
+  }
+
+  /* Focus visible */
+  &:focus-visible {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25); /* azul suave */
+  }
+
+  /* Hover */
+  &:not(:disabled):hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-border-hover);
+  }
+
+  /* Disabled (estilo general) */
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 1; /* mantenemos colores exactos, sin bajar opacidad global */
+  }
+
+  /* Variante: PRIMARY (amarillo) */
+  &--primary {
+    /* activo (por si lo usas habilitado) */
+    --btn-bg: #facc15; /* amber-400 */
+    --btn-fg: #0f172a;
+    --btn-border: #facc15;
+    --btn-bg-hover: #eab308;
+    --btn-border-hover: #eab308;
+
+    /* disabled como en tu captura: amarillo pálido + texto gris */
+    &:disabled {
+      --btn-bg: #fef3c7; /* amber-100/200 */
+      --btn-fg: #94a3b8; /* slate-400 */
+      --btn-border: #fef3c7;
+    }
+  }
+
+  /* Variante: SECONDARY (gris) */
+  &--secondary {
+    --btn-bg: #eef2f7; /* gris muy claro como en la imagen */
+    --btn-fg: #1e2a5a; /* azul oscuro (texto "Cancelar") */
+    --btn-border: #e2e8f0;
+    --btn-bg-hover: #e6ebf3;
+    --btn-border-hover: #cbd5e1;
+
+    &:disabled {
+      --btn-fg: #94a3b8;
+    }
+  }
+}
+
+/* Animación de rotación para el spinner */
+@keyframes c-btn-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
